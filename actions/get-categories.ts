@@ -1,10 +1,4 @@
 import { Category } from '@/types';
-
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/categories`;
-
-const getCategories = async (): Promise<Category[]> => {
-  const res = await fetch(URL);
-  return res.json();
-};
-
+import { apiGet } from '@/lib/storefront-api';
+const getCategories = (storeId?: string): Promise<Category[]> => apiGet<Category[]>('categories', storeId);
 export default getCategories;

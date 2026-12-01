@@ -1,4 +1,5 @@
 'use client';
+import { useStorefront } from '@/providers/StorefrontProvider';
 import { cn } from '@/lib/utils';
 import { Category } from '@/types';
 import Link from 'next/link';
@@ -11,14 +12,15 @@ interface MainNavProps {
 
 const MainNav: FC<MainNavProps> = ({ data }) => {
   const pathName = usePathname();
+  const { basePath } = useStorefront();
 
   const routes = data.map((route) => ({
-    href: `/category/${route.id}`,
+    href: `${basePath}/category/${route.id}`,
     label: route.name,
-    active: pathName === `/category/${route.id}`,
+    active: pathName === `${basePath}/category/${route.id}`,
   }));
   return (
-    <nav className='mx-6 flex items-center space-x-4 lg:space-x-6'>
+    <nav className='flex flex-wrap items-center gap-x-6 gap-y-3'>
       {routes.map((route) => (
         <Link
           key={route.href}

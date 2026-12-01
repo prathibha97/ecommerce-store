@@ -1,11 +1,4 @@
 import { Product } from '@/types';
-
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/products`;
-
-const getProduct = async (id: string): Promise<Product> => {
-  const res = await fetch(`${URL}/${id}`);
-
-  return res.json();
-};
-
+import { apiGet } from '@/lib/storefront-api';
+const getProduct = (id: string, storeId?: string): Promise<Product> => apiGet<Product>(`products/${encodeURIComponent(id)}`, storeId);
 export default getProduct;

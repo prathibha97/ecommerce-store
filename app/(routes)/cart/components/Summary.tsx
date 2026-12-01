@@ -1,10 +1,13 @@
+'use client';
+import { useStorefront } from '@/providers/StorefrontProvider';
+import { storeApiUrl } from '@/lib/storefront-api';
 import Button from '@/components/ui/Button';
 import Currency from '@/components/ui/Currency';
 import useCart from '@/hooks/use-cart';
 import { toast } from '@/hooks/use-toast';
 import axios from 'axios';
 import { useSearchParams } from 'next/navigation';
-import { FC, useEffect } from 'react'
+import { FC, useEffect, useState } from 'react'
 
 interface SummaryProps {
   
@@ -13,8 +16,9 @@ interface SummaryProps {
 const Summary: FC<SummaryProps> = ({}) => {
 
   const searchParams = useSearchParams();
-  const items = useCart((state) => state.items);
-  const removeAll = useCart((state) => state.removeAll);
+  const { items, removeAll } = useCart();
+  const store = useStorefront();
+  const [checkingOut, setCheckingOut] = useState(false);
 
   useEffect(() => {
     if (searchParams.get('success')) {
@@ -38,14 +42,17 @@ const Summary: FC<SummaryProps> = ({}) => {
   }, 0);
 
   const onCheckout = async () => {
-    const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_API_URL}/checkout`,
-      {
-        productIds: items.map((item) => item.id),
-      }
-    );
-
-    window.location = response.data.url;
+    setCheckingOut(true);
+    try {
+      const response = await axios.post(`${storeApiUrl(store.id)}/checkout`, {
+        productIds: items.map(item => item.id),
+        storeSlug: store.basePath ? store.slug : undefined,
+      });
+      window.location.assign(response.data.url);
+    } catch {
+      toast({ title: 'Could not start checkout', description: 'Please try again.', variant: 'destructive' });
+      setCheckingOut(false);
+    }
   };
 
   return (
@@ -59,10 +66,10 @@ const Summary: FC<SummaryProps> = ({}) => {
       </div>
       <Button
         onClick={onCheckout}
-        disabled={items.length === 0}
+        disabled={items.length === 0 || checkingOut}
         className='w-full mt-6'
       >
-        Checkout
+        {checkingOut ? 'Opening checkout…' : 'Checkout'}
       </Button>
     </div>
   );

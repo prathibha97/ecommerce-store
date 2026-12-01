@@ -1,10 +1,4 @@
 import { Size } from '@/types';
-
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/sizes`;
-
-const getSizes = async (): Promise<Size[]> => {
-  const res = await fetch(URL);
-  return res.json();
-};
-
+import { apiGet } from '@/lib/storefront-api';
+const getSizes = (storeId?: string): Promise<Size[]> => apiGet<Size[]>('sizes', storeId);
 export default getSizes;

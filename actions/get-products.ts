@@ -1,7 +1,8 @@
+import { apiGet } from '@/lib/storefront-api';
 import qs from 'query-string'
 import { Product } from '@/types';
 
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/products`;
+
 
 interface Query{
   categoryId?: string;
@@ -10,9 +11,9 @@ interface Query{
   isFeatured?: boolean;
 }
 
-const getProducts = async (query:Query): Promise<Product[]> => {
+const getProducts = async (query:Query, storeId?: string): Promise<Product[]> => {
   const url = qs.stringifyUrl({
-    url: URL,
+    url: 'products',
     query:{
       colorId: query.colorId,
       sizeId: query.sizeId,
@@ -20,8 +21,7 @@ const getProducts = async (query:Query): Promise<Product[]> => {
       isFeatured: query.isFeatured
     }
   })
-  const res = await fetch(url);
-  return res.json();
+  return apiGet<Product[]>(url, storeId);
 };
 
 export default getProducts;

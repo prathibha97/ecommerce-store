@@ -1,5 +1,6 @@
 'use client';
 
+import { useStorefront } from '@/providers/StorefrontProvider';
 import { ShoppingBag } from 'lucide-react';
 import { FC, useEffect, useState } from 'react';
 import Button from './ui/Button';
@@ -13,6 +14,7 @@ const NavbarActions: FC<NavbarActionsProps> = ({}) => {
 
   const router = useRouter()
   const cart = useCart()
+  const store = useStorefront()
 
   useEffect(()=>{
     setIsMounted(true)
@@ -24,7 +26,7 @@ const NavbarActions: FC<NavbarActionsProps> = ({}) => {
   
   return (
     <div className='ml-auto flex items-center gap-x-4'>
-      <Button onClick={()=>router.push('/cart')} className='flex items-center rounded-full bg-black px-4 py-2'>
+      <Button aria-label={`Cart for ${store.name}: ${cart.items.length} items`} onClick={()=>router.push(`${store.basePath}/cart`)} className='flex items-center rounded-full bg-black px-4 py-2'>
         <ShoppingBag size={20} color='white'/>
         <span className='ml-2 text-sm font-medium text-white'>{cart.items.length}</span>
       </Button>

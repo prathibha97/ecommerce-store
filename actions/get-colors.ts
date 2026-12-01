@@ -1,10 +1,4 @@
 import { Color } from '@/types';
-
-const URL = `${process.env.NEXT_PUBLIC_API_URL}/colors`;
-
-const getColors = async (): Promise<Color[]> => {
-  const res = await fetch(URL);
-  return res.json();
-};
-
+import { apiGet } from '@/lib/storefront-api';
+const getColors = (storeId?: string): Promise<Color[]> => apiGet<Color[]>('colors', storeId);
 export default getColors;

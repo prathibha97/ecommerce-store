@@ -1,34 +1,35 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Commerce storefront
 
-## Getting Started
+One Next.js deployment serves every store in the commerce admin database.
 
-First, run the development server:
+## Setup
 
-```bash
+Use Node.js 24 and `npm ci`. Set `NEXT_PUBLIC_API_URL` to the default store’s
+admin API URL, for example `https://admin.example.com/api/<storeId>`. The same
+admin origin supplies the dynamic store directory. Keep this environment value
+for compatibility with the original homepage, product, category and cart links.
+
+```sh
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm run build
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Store URLs
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`/stores/<slug>` loads a store by its database slug. Each store has its own
+category, product and cart routes under that prefix. The store switcher is
+loaded from the admin API on each request; there is no hard-coded store list.
+The default homepage still opens the store from `NEXT_PUBLIC_API_URL`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Creating a store in the admin automatically creates its slug and storefront
+URL. Find the shareable link in that store’s Settings page. No redeployment
+is needed. A new store starts with an empty catalog; add products and mark
+them featured to populate its homepage. The earliest billboard is used as
+the homepage banner; category pages use their category’s billboard.
 
-## Learn More
+Carts persist across visits but counts, totals, removal and checkout are scoped
+to the selected store. Switching stores does not clear another store’s cart.
+The API validates product ownership and checkout returns to the same store.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`npm test` covers cart isolation and clearing one store without clearing another.

@@ -1,27 +1,11 @@
 import Link from 'next/link';
-import { FC } from 'react';
 import MainNav from './MainNav';
 import Container from './ui/Container';
 import getCategories from '@/actions/get-categories';
 import NavbarActions from './NavbarActions';
-
-export const revalidate = 0;
-
-const Navbar= async() => {
-  const categories = await getCategories()
-  return (
-    <div className='border-b'>
-      <Container>
-        <div className='relative px-4 sm:px-6 lg:px8 flex h-16 items-center'>
-          <Link href='/' className='ml-4 flex lg:ml-0 gap-x-2'>
-            <p className='font-bold text-xl'>STORE</p>
-          </Link>
-          <MainNav data={categories}/>
-          <NavbarActions/>
-        </div>
-      </Container>
-    </div>
-  );
-};
-
-export default Navbar;
+import { getStorefronts, type Storefront } from '@/lib/storefront';
+import StoreSwitcher from './StoreSwitcher';
+export default async function Navbar({ store }: { store: Storefront }) {
+  const [categories, stores] = await Promise.all([getCategories(store.id), getStorefronts()]);
+  return <div className="border-b"><Container><div className="flex flex-wrap items-center gap-y-3 px-4 py-4 sm:px-6 lg:px-8"><Link href={store.basePath || '/'} className="mr-4 min-w-0 max-w-full break-words text-xl font-bold">{store.name}</Link><StoreSwitcher stores={stores} currentId={store.id} /><NavbarActions /><div className="w-full pt-1"><MainNav data={categories} /></div></div></Container></div>;
+}

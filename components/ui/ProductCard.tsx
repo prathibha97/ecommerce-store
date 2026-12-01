@@ -1,8 +1,9 @@
 'use client';
+import { useStorefront } from '@/providers/StorefrontProvider';
 import { Product } from '@/types';
 import { Expand, ShoppingCart } from 'lucide-react';
+import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { FC, MouseEventHandler } from 'react';
 import Currency from './Currency';
 import IconButton from './IconButton';
@@ -15,12 +16,8 @@ interface ProductCardProps {
 
 const ProductCard: FC<ProductCardProps> = ({ data }) => {
   const previewModal = usePreviewModal()
-  const router = useRouter();
   const cart = useCart()
-
-  const handleClick = () => {
-    router.push(`/product/${data?.id}`);
-  };
+  const { basePath } = useStorefront()
 
   const onPreview: MouseEventHandler<HTMLButtonElement> = (event) => {
     event.stopPropagation();
@@ -33,25 +30,27 @@ const ProductCard: FC<ProductCardProps> = ({ data }) => {
   };
 
   return (
-    <div
-      onClick={handleClick}
+    <article
       className='bg-white group cursor-pointer rounded-xl border p-3 space-y-4'
     >
       {/* IMages and actions */}
       <div className='aspect-square rounded-xl bg-gray-100 relative'>
+        <Link href={`${basePath}/product/${data.id}`} aria-label={`View ${data.name}`} className="absolute inset-0 z-10 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-black" />
         <Image
-          alt='Image'
+          alt={data.name}
           src={data?.images?.[0]?.url}
           fill
           className='aspect-square object-cover rounded-md'
         />
-        <div className='opacity-0 group-hover:opacity-100 transition absolute w-full px-6 bottom-5'>
+        <div className='opacity-0 group-hover:opacity-100 transition absolute z-20 w-full px-6 bottom-5'>
           <div className='flex gap-x-6 justify-center'>
             <IconButton
+              aria-label={`Preview ${data.name}`}
               onClick={onPreview}
               icon={<Expand className='text-gray-600' size={20} />}
             />
             <IconButton
+              aria-label={`Add ${data.name} to cart`}
               onClick={onAddToCart}
               icon={<ShoppingCart className='text-gray-600' size={20} />}
             />
@@ -60,7 +59,7 @@ const ProductCard: FC<ProductCardProps> = ({ data }) => {
       </div>
       {/* Description */}
       <div>
-        <p className='font-semibold text-lg'>{data.name}</p>
+        <Link href={`${basePath}/product/${data.id}`} className='font-semibold text-lg'>{data.name}</Link>
         {/* @ts-ignore */}
         <p className='text-sm text-gray-500'>{data.category?.name}</p>
       </div>
@@ -68,7 +67,7 @@ const ProductCard: FC<ProductCardProps> = ({ data }) => {
       <div className='flex items-center justify-between'>
         <Currency value={data?.price} />
       </div>
-    </div>
+    </article>
   );
 };
 
