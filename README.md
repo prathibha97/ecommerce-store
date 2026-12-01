@@ -1,6 +1,26 @@
-# Commerce storefront
+# Commerce Storefront
 
-One Next.js deployment serves every store in the commerce admin database.
+Multi-store ecommerce storefront built with Next.js, TypeScript, Tailwind CSS and
+Zustand. Customers can browse a store's catalog, keep a persistent cart for each
+store, and continue to Stripe checkout through the companion admin API.
+
+[Live storefront](https://ecommerce-store-three-plum.vercel.app) ·
+[Admin & API repository](https://github.com/prathibha97/ecommerce-admin) ·
+[Author's portfolio](https://prathibha-portfolio.vercel.app)
+
+## Highlights
+
+- One Next.js deployment serves every store in the commerce admin database.
+- Stable `/stores/<slug>` links and dynamic store discovery.
+- Store-specific product, category and cart routes.
+- Persistent carts with totals, item removal and checkout isolated by store.
+- New stores become available without redeploying the storefront.
+
+## Stack
+
+Next.js 13 App Router, React 18, TypeScript, Tailwind CSS, Zustand, Axios,
+Headless UI and Radix UI. The companion admin owns the database and Stripe
+integration; this repository consumes its public store APIs.
 
 ## Setup
 
