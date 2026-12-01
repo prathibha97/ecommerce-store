@@ -1,0 +1,12 @@
+import Link from 'next/link';
+
+export default function NotFound() {
+  return (
+    <main className="mx-auto max-w-xl px-6 py-24 text-center">
+      <p className="text-sm text-neutral-500">404</p>
+      <h1 className="mt-4 text-3xl font-bold">Store or page not found</h1>
+      <p className="mt-4 text-neutral-600">Check the store link or return to the default storefront.</p>
+      <Link href="/" className="mt-8 inline-flex min-h-[44px] items-center rounded-full bg-black px-6 text-white">Open storefront</Link>
+    </main>
+  );
+}
